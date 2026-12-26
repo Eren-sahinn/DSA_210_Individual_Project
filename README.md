@@ -33,7 +33,7 @@ If there is a difference, I check where it comes from: wins, dropped points, or 
 |---|---|
 | My Google Search history (Google Takeout) | Number and time of searches |
 | My YouTube history (Google Takeout) | Number and time of videos opened |
-| Fenerbahçe football matches (public data, to be added) | Date, result and pre-match odds |
+| Fenerbahçe football matches (collected from Mackolik) | Date, competition, opponent, score and result |
 
 The study starts in October 2024 and covers my time at university.
 
