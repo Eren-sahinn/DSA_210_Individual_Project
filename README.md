@@ -47,11 +47,11 @@ The study starts in October 2024 and covers my time at university.
 
 **2. Find my normal.** Each day is compared with nearby days of the same weekday. Match days and days after a match are not used as normal days.
 
-**3. Give each day an "unusualness" score.** It is based on robust z-scores (median and IQR), so a few extreme days do not dominate. I also report whether searches and videos went up or down, because the score alone does not show direction.
+**3. Give each day an "unusualness" score.** It shows how far the day is from my normal. I use the median and IQR (robust z-score), so a few extreme days do not dominate. I also report whether searches and videos went up or down, because the score alone does not show direction.
 
-**4. Test the difference.** A Kruskal-Wallis test compares the three kinds of days. If they differ, pairwise Mann-Whitney tests with a Bonferroni correction show where the difference is.
+**4. Test the difference.** A Kruskal-Wallis test checks if the three kinds of days differ. If they do, Mann-Whitney tests with a Bonferroni correction compare them two by two.
 
-**5. Predict the result.** A logistic regression and a random forest see only my day and guess "win" or "dropped points". They learn from older matches and are tested on newer ones. The baseline is always guessing "win". I report accuracy, recall for dropped points and the confusion matrix.
+**5. Predict the result.** Can a model look only at my day and guess "win" or "dropped points"? I try logistic regression and random forest, train on older matches and test on newer ones. They must beat a baseline that always guesses "win".
 
 **Rules**
 
