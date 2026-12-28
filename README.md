@@ -20,16 +20,18 @@ I compare three kinds of days:
 
 Days without a match show what is normal for me.
 
-- **Null hypothesis:** nothing changes. All three kinds of days look the same.
-- **Alternative hypothesis:** at least one kind of day is different from the others.
+## Hypotheses
 
-If there is a difference, I check where it comes from: wins, dropped points, or both.
+| | What I test | Null hypothesis (H0) |
+|---|---|---|
+| **H1 (main)** | "Unusualness" score of the day | It is the same for all three kinds of days |
+| **H2** | Number of searches | It is the same for all three kinds of days |
+| **H3** | Number of videos | It is the same for all three kinds of days |
+| **H4** | Active hours | They are the same for all three kinds of days |
 
-**Smaller questions**, to see what changes:
+For each one, the **alternative hypothesis (Ha)** is that at least one kind of day is different.
 
-1. Do I search more or less?
-2. Do I open more or fewer videos?
-3. Am I active at different hours?
+H1 asks if my day changes. H2, H3 and H4 show what changes. If there is a difference, I check where it comes from: wins, dropped points, or both.
 
 **Side question:** do dropped points change my day more when Fenerbahçe was the favourite according to the betting odds?
 
@@ -55,7 +57,7 @@ The study starts in October 2024 and covers my time at university.
 
 **3. Give each day an "unusualness" score.** It shows how far my searches and videos are from my normal. I use the median and IQR (robust z-score), so a few extreme days do not dominate. I also report whether searches and videos went up or down, because the score alone does not show direction. Active hours are compared separately.
 
-**4. Test the difference.** A Kruskal-Wallis test checks if the three kinds of days differ. If they do, Mann-Whitney tests with a Bonferroni correction compare them two by two.
+**4. Test the difference.** For each hypothesis, a Kruskal-Wallis test checks if the three kinds of days differ. If they do, Mann-Whitney tests with a Bonferroni correction compare them two by two.
 
 **5. Predict the result.** Can a model look only at my day and guess "win" or "dropped points"? I try logistic regression and random forest, train on older matches and test on newer ones. They must beat a baseline that always guesses "win".
 
