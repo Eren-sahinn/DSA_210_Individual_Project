@@ -25,6 +25,12 @@ Days without a match show what is normal for me.
 
 If there is a difference, I check where it comes from: wins, dropped points, or both.
 
+**Smaller questions**, to see what changes:
+
+1. Do I search more or less?
+2. Do I open more or fewer videos?
+3. Am I active at different hours?
+
 **Side question:** do dropped points change my day more when Fenerbahçe was the favourite according to the betting odds?
 
 ## Data
@@ -47,7 +53,7 @@ The study starts in October 2024 and covers my time at university.
 
 **2. Find my normal.** Each day is compared with nearby days of the same weekday. Match days and days after a match are not used as normal days.
 
-**3. Give each day an "unusualness" score.** It shows how far the day is from my normal. I use the median and IQR (robust z-score), so a few extreme days do not dominate. I also report whether searches and videos went up or down, because the score alone does not show direction.
+**3. Give each day an "unusualness" score.** It shows how far my searches and videos are from my normal. I use the median and IQR (robust z-score), so a few extreme days do not dominate. I also report whether searches and videos went up or down, because the score alone does not show direction. Active hours are compared separately.
 
 **4. Test the difference.** A Kruskal-Wallis test checks if the three kinds of days differ. If they do, Mann-Whitney tests with a Bonferroni correction compare them two by two.
 
