@@ -47,7 +47,7 @@ The study starts in October 2024 and covers my time at university.
 
 ## Method
 
-**1. Describe each day** with three numbers:
+**1. Describe each day** with three measures:
 
 - how many Google searches I made
 - how many YouTube videos I opened
@@ -74,6 +74,13 @@ The study starts in October 2024 and covers my time at university.
 - The number of matches is limited, so small effects may be missed.
 - Exams and holidays can also make a day unusual. Comparing with nearby weeks reduces this problem but does not remove it.
 - This is observational data. A difference after a match does not prove that the match caused it.
+
+## How to run
+
+1. Install the packages: `pip install -r requirements.txt`
+2. Open the notebooks in order: `01`, `02`, `03`
+
+`src/parse_takeout.py` and notebook `01` need my private history, so they only run on my computer. You can run the other notebooks with the tables in `data/`.
 
 ## Privacy
 
