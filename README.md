@@ -18,7 +18,7 @@ I compare three kinds of days:
 2. **After a win**
 3. **After dropped points** (a draw or a loss)
 
-Days without a match show what is normal for me.
+Days without a match show what is normal for me. Match days themselves are not compared.
 
 ## Hypotheses
 
@@ -27,7 +27,7 @@ Days without a match show what is normal for me.
 | **H1 (main)** | "Unusualness" score of the day | It is the same for all three kinds of days |
 | **H2** | Number of searches | It is the same for all three kinds of days |
 | **H3** | Number of videos | It is the same for all three kinds of days |
-| **H4** | Active hours | They are the same for all three kinds of days |
+| **H4** | Active hours (percentage of the day's activity) | They are the same for all three kinds of days |
 
 For each one, the **alternative hypothesis (Ha)** is that at least one kind of day is different.
 
@@ -43,7 +43,7 @@ H1 asks if my day changes. H2, H3 and H4 show what changes. If there is a differ
 | My YouTube history (Google Takeout) | Number and time of videos opened |
 | Fenerbahçe football matches (collected from Mackolik) | Date, competition, opponent, score and result |
 
-The study starts in October 2024 and covers my time at university.
+The study covers my time at university, from 1 October 2024 to 25 November 2026. That is 786 days and 121 matches.
 
 ## Method
 
@@ -51,7 +51,7 @@ The study starts in October 2024 and covers my time at university.
 
 - how many Google searches I made
 - how many YouTube videos I opened
-- how my activity is spread over the day (morning, afternoon, evening, night)
+- what percentage of my activity is in the morning (05:00-12:00), afternoon (12:00-18:00), evening (18:00-24:00) and night (00:00-05:00)
 
 **2. Find my normal.** Each day is compared with nearby days of the same weekday. Match days and days after a match are not used as normal days.
 
@@ -66,6 +66,7 @@ The study starts in October 2024 and covers my time at university.
 - A day runs from 05:00 to 05:00, so a late match night is not counted as the next day.
 - **Ads are not counted.** Ads are shown automatically, but Google still saves them in my history. I remove them from my data.
 - **Fenerbahçe searches and videos are not counted.** Looking up a match after it is played is expected. I want to know whether the rest of my day changes. I find these records with a list of keywords, such as the club, player and coach names.
+- **Days without any record count as 0.** There are 23 of them. They have no percentages, so I leave them out only when I compare active hours.
 
 ## Limitations
 
