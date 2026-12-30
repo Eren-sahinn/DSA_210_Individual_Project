@@ -53,9 +53,9 @@ The study covers my time at university, from 1 October 2024 to 25 November 2026.
 - how many YouTube videos I opened
 - what percentage of my activity is in the morning (05:00-12:00), afternoon (12:00-18:00), evening (18:00-24:00) and night (00:00-05:00)
 
-**2. Find my normal.** Each day is compared with nearby days of the same weekday. Match days and days after a match are not used as normal days.
+**2. Find my normal.** Each day is compared with the 8 nearest days of the same weekday. For example, a Friday is compared with 8 other Fridays. Match days and days after a match are not used as normal days.
 
-**3. Give each day an "unusualness" score.** It shows how far my searches and videos are from my normal. I use the median and IQR (robust z-score), so a few extreme days do not dominate. I also report whether searches and videos went up or down, because the score alone does not show direction. Active hours are compared separately.
+**3. Give each day an "unusualness" score.** It shows how far my searches and videos are from my normal. The score is the average of the two, so they count equally. I use the median and IQR (robust z-score), so a few extreme days do not change my normal much. I also report whether searches and videos went up or down, because the score alone does not show direction. Active hours are compared separately.
 
 **4. Test the difference.** For each hypothesis, a Kruskal-Wallis test checks if the three kinds of days differ. If they do, Mann-Whitney tests with a Bonferroni correction compare them two by two.
 
@@ -79,7 +79,7 @@ The study covers my time at university, from 1 October 2024 to 25 November 2026.
 ## How to run
 
 1. Install the packages: `pip install -r requirements.txt`
-2. Open the notebooks in order: `01`, `02`, `03`
+2. Open the notebooks in order: `01`, `02`, `03`, `04`
 
 `src/parse_takeout.py` and notebook `01` need my private history, so they only run on my computer. You can run the other notebooks with the tables in `data/`.
 
