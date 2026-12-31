@@ -1,4 +1,4 @@
-# Am I Still Me When Fenerbahçe Drops Points?
+# Am I Still Me After a Fenerbahçe Match?
 
 **DSA 210 – Introduction to Data Science, Fall 2026-2027, Individual Project**
 
@@ -14,7 +14,7 @@ The project covers all official football matches: league, European and cup games
 
 I compare three kinds of days:
 
-1. **No match:** my normal days
+1. **No match:** no match on that day or the day before
 2. **After a win**
 3. **After dropped points** (a draw or a loss)
 
@@ -55,7 +55,7 @@ The study covers my time at university, from 1 October 2024 to 25 November 2026.
 
 **2. Find my normal.** Each day is compared with the 8 nearest days of the same weekday. For example, a Friday is compared with 8 other Fridays. Match days and days after a match are not used as normal days.
 
-**3. Give each day an "unusualness" score.** It shows how far my searches and videos are from my normal. The score is the average of the two, so they count equally. I use the median and IQR (robust z-score), so a few extreme days do not change my normal much. I also report whether searches and videos went up or down, because the score alone does not show direction. Active hours are compared separately.
+**3. Give each day an "unusualness" score.** It shows how far my searches and videos are from my normal. The score is the average of the two, so they count equally. I use the median and IQR (robust z-score), so a few extreme days do not change my normal much. I also report whether searches and videos went up or down, because the score alone does not show direction. Active hours are not in the score. I compare them separately, with the same 8 days.
 
 **4. Test the difference.** For each hypothesis, a Kruskal-Wallis test checks if the three kinds of days differ. If they do, Mann-Whitney tests with a Bonferroni correction compare them two by two.
 
@@ -72,6 +72,7 @@ The study covers my time at university, from 1 October 2024 to 25 November 2026.
 
 - Google does not see what I do on Instagram, TikTok or other apps.
 - YouTube history shows that I opened a video, not how long I watched it.
+- I remove Fenerbahçe records. If I spend more time on Fenerbahçe after a match, I may have less time for other things. My data cannot separate this from a real change in my day.
 - The number of matches is limited, so small effects may be missed.
 - Exams and holidays can also make a day unusual. Comparing with nearby weeks reduces this problem but does not remove it.
 - This is observational data. A difference after a match does not prove that the match caused it.
