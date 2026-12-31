@@ -4,7 +4,7 @@
 
 I am a Fenerbahçe fan. This project asks whether the result of a football match leaves a trace in my next day, using my own Google Search and YouTube history.
 
-> **Status:** in progress. There are no results yet.
+> **Status:** in progress. The first test results are in notebooks `05` and `06`.
 
 ## Research question
 
@@ -25,9 +25,9 @@ Days without a match show what is normal for me. Match days themselves are not c
 | | What I test | Null hypothesis (H0) |
 |---|---|---|
 | **H1 (main)** | "Unusualness" score of the day | It is the same for all three kinds of days |
-| **H2** | Number of searches | It is the same for all three kinds of days |
-| **H3** | Number of videos | It is the same for all three kinds of days |
-| **H4** | Active hours (percentage of the day's activity) | They are the same for all three kinds of days |
+| **H2** | Number of searches, compared with my normal | It is the same for all three kinds of days |
+| **H3** | Number of videos, compared with my normal | It is the same for all three kinds of days |
+| **H4** | Active hours (percentage of the day's activity), compared with my normal | They are the same for all three kinds of days |
 
 For each one, the **alternative hypothesis (Ha)** is that at least one kind of day is different.
 
@@ -57,7 +57,7 @@ The study covers my time at university, from 1 October 2024 to 25 November 2026.
 
 **3. Give each day an "unusualness" score.** It shows how far my searches and videos are from my normal. The score is the average of the two, so they count equally. I use the median and IQR (robust z-score), so a few extreme days do not change my normal much. I also report whether searches and videos went up or down, because the score alone does not show direction. Active hours are not in the score. I compare them separately, with the same 8 days.
 
-**4. Test the difference.** For each hypothesis, a Kruskal-Wallis test checks if the three kinds of days differ. If they do, Mann-Whitney tests with a Bonferroni correction compare them two by two.
+**4. Test the difference.** For each hypothesis, a Kruskal-Wallis test checks if the three kinds of days differ. If they do, Mann-Whitney tests with a Bonferroni correction compare them two by two. H2, H3 and H4 need 6 tests together, so I also multiply their Kruskal-Wallis p-values by 6.
 
 **5. Predict the result.** Can a model look only at my day and guess "win" or "dropped points"? I try logistic regression and random forest, train on older matches and test on newer ones. They must beat a baseline that always guesses "win".
 
@@ -80,10 +80,10 @@ The study covers my time at university, from 1 October 2024 to 25 November 2026.
 ## How to run
 
 1. Install the packages: `pip install -r requirements.txt`
-2. Open the notebooks in order: `01`, `02`, `03`, `04`
+2. Open the notebooks in order: `01`, `02`, `03`, `04`, `05`, `06`
 
 `src/parse_takeout.py` and notebook `01` need my private history, so they only run on my computer. You can run the other notebooks with the tables in `data/`.
 
 ## Privacy
 
-My raw history is not in this repository. Only daily counts will be shared.
+My raw history is not in this repository. Only daily counts and scores are shared.
