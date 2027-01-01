@@ -4,7 +4,14 @@
 
 I am a Fenerbahçe fan. This project asks whether the result of a football match leaves a trace in my next day, using my own Google Search and YouTube history.
 
-> **Status:** in progress. The first test results are in notebooks `05` and `06`.
+The project has two parts:
+
+| Part | Question | Notebooks |
+|---|---|---|
+| **1. Hypothesis testing** | Is my day different after a win, after dropped points and when there is no match? | `05`, `06` |
+| **2. Machine learning** | Can a model look at my day and guess the result of the match? | `07` |
+
+> **Status:** in progress. The first results of both parts are in these notebooks.
 
 ## Research question
 
@@ -20,7 +27,7 @@ I compare three kinds of days:
 
 Days without a match show what is normal for me. Match days themselves are not compared.
 
-## Hypotheses
+## Part 1: Hypothesis testing
 
 | | What I test | Null hypothesis (H0) |
 |---|---|---|
@@ -35,6 +42,18 @@ H1 asks if my day changes. H2, H3 and H4 show what changes. If there is a differ
 
 **Side question:** do dropped points change my day more when Fenerbahçe was the favourite according to the betting odds?
 
+## Part 2: Machine learning
+
+Here I ask the question from the other side. If a model can guess the result from my day, the match left a trace in my day.
+
+| | |
+|---|---|
+| **Days used** | The 121 days after a match |
+| **What the model sees** | My searches, videos and active hours on that day |
+| **What it predicts** | Win or dropped points |
+| **Models** | Logistic regression and random forest |
+| **Baseline** | Always guess "win" |
+
 ## Data
 
 | Source | What I use |
@@ -47,6 +66,8 @@ The study covers my time at university, from 1 October 2024 to 25 November 2026.
 
 ## Method
 
+### Preparing the data
+
 **1. Describe each day** with three measures:
 
 - how many Google searches I made
@@ -57,11 +78,15 @@ The study covers my time at university, from 1 October 2024 to 25 November 2026.
 
 **3. Give each day an "unusualness" score.** It shows how far my searches and videos are from my normal. The score is the average of the two, so they count equally. I use the median and IQR (robust z-score), so a few extreme days do not change my normal much. I also report whether searches and videos went up or down, because the score alone does not show direction. Active hours are not in the score. I compare them separately, with the same 8 days.
 
+### Part 1: Hypothesis testing
+
 **4. Test the difference.** For each hypothesis, a Kruskal-Wallis test checks if the three kinds of days differ. If they do, Mann-Whitney tests with a Bonferroni correction compare them two by two. H2, H3 and H4 need 6 tests together, so I also multiply their Kruskal-Wallis p-values by 6.
 
-**5. Predict the result.** Can a model look only at my day and guess "win" or "dropped points"? I try logistic regression and random forest, train on older matches and test on newer ones. They must beat a baseline that always guesses "win".
+### Part 2: Machine learning
 
-**Rules**
+**5. Predict the result.** The model learns from the older 70% of the matches and is tested once on the newest 30%. I choose the model and its settings with cross-validation inside the older matches. To be useful, it must beat the baseline.
+
+### Rules
 
 - A day runs from 05:00 to 05:00, so a late match night is not counted as the next day.
 - **Ads are not counted.** Ads are shown automatically, but Google still saves them in my history. I remove them from my data.
@@ -80,7 +105,7 @@ The study covers my time at university, from 1 October 2024 to 25 November 2026.
 ## How to run
 
 1. Install the packages: `pip install -r requirements.txt`
-2. Open the notebooks in order: `01`, `02`, `03`, `04`, `05`, `06`
+2. Open the notebooks in order: `01`, `02`, `03`, `04`, `05`, `06`, `07`
 
 `src/parse_takeout.py` and notebook `01` need my private history, so they only run on my computer. You can run the other notebooks with the tables in `data/`.
 
